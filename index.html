@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101b2b">
+<title>حُکم | بازی آنلاین</title>
+<style>
+:root{--bg:#101b2b;--felt:#123d3a;--felt2:#0b302e;--gold:#e8bd68;--cream:#f6f0e5;--muted:#a9b8c5;--panel:#17283a;--red:#d94d55;--blue:#69b8d5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#263d50 0,#101b2b 65%);color:var(--cream);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+.app{max-width:760px;margin:auto;padding:14px 14px 26px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:42px;height:42px;border:1px solid #bd9650;border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:23px;background:#1a2c3b;box-shadow:0 5px 18px #0005}
+h1{font-size:19px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:3px}
+.pill{border:1px solid #ffffff20;background:#ffffff0b;padding:8px 11px;border-radius:30px;font-size:12px;color:var(--muted)}
+.scorebar{display:flex;gap:8px;margin-bottom:12px}.score{flex:1;background:#17283a;border:1px solid #ffffff14;border-radius:13px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center}.score b{color:var(--gold);font-size:20px}
+.table{position:relative;background:radial-gradient(ellipse at center,#1d6254 0,#145044 52%,#0b342f 100%);border:8px solid #684b31;border-radius:48% / 34%;height:440px;box-shadow:inset 0 0 0 2px #c79a5b66,inset 0 0 45px #061d1a,0 16px 35px #0007;overflow:hidden}
+.table:before{content:"";position:absolute;inset:10px;border:1px solid #d5b16a55;border-radius:48% / 34%;pointer-events:none}
+.seat{position:absolute;display:flex;align-items:center;gap:7px;background:#0d2829d9;border:1px solid #ffffff20;padding:7px 10px;border-radius:30px;z-index:3;min-width:100px;justify-content:center}
+.seat .avatar{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#284b57;color:#f8dfaa;font-size:13px}
+.seat strong{font-size:11px;white-space:nowrap}.seat small{display:block;color:#b5c8c2;font-size:9px;margin-top:2px}
+.seat.active{border-color:var(--gold);box-shadow:0 0 0 2px #e8bd6830,0 0 18px #e8bd6840}
+.north{top:13px;left:50%;transform:translateX(-50%)}.south{bottom:13px;left:50%;transform:translateX(-50%)}.west{left:10px;top:50%;transform:translateY(-50%)}.east{right:10px;top:50%;transform:translateY(-50%)}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190px;height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px}
+.trump{font-size:12px;color:#e8d6a9;background:#082a27a8;padding:5px 11px;border-radius:20px}
+.trick{width:100%;height:130px;position:relative}
+.played{position:absolute;width:58px;height:82px;background:#f8f5ed;color:#172331;border-radius:8px;border:1px solid #d8d1c5;box-shadow:0 5px 12px #0018;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;font-weight:bold}
+.played small{font-size:11px;align-self:flex-start;margin:4px 0 0 6px}
+.played.n{top:0;left:50%;transform:translateX(-50%)}.played.s{bottom:0;left:50%;transform:translateX(-50%)}.played.w{left:20px;top:50%;transform:translateY(-50%)}.played.e{right:20px;top:50%;transform:translateY(-50%)}
+.red{color:#c83c48}.black{color:#202936}
+.status{font-size:11px;color:#e8d6a9;text-align:center;min-height:18px}
+.handwrap{margin-top:16px;background:#17283a;border:1px solid #ffffff17;border-radius:18px;padding:12px 10px 14px}
+.handhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.handhead b{font-size:13px}.handhead span{font-size:10px;color:var(--muted)}
+.hand{display:flex;direction:ltr;justify-content:center;align-items:flex-end;min-height:112px;padding:0 2px}
+.card{width:clamp(39px,8.2vw,57px);height:91px;border-radius:8px;background:linear-gradient(145deg,#fffdf7,#e9e3d8);border:1px solid #c9c1b4;color:#172331;box-shadow:0 4px 9px #0005;margin-left:-9px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;transition:transform .15s,box-shadow .15s;flex-shrink:0}
+.card:first-child{margin-left:0}.card .corner{position:absolute;top:4px;left:5px;font-size:11px;line-height:1.05;text-align:center}.card .big{font-size:24px}.card:disabled{opacity:.42;cursor:not-allowed}.card:not(:disabled):active,.card.selected{transform:translateY(-13px);box-shadow:0 8px 15px #0008}
+.controls{display:flex;gap:8px;margin-top:12px}.action{flex:1;padding:12px 8px;border-radius:12px;background:#263d50;color:var(--cream);border:1px solid #ffffff1b;font-size:12px}.action.primary{background:linear-gradient(135deg,#d9ad5e,#a87532);color:#182330;font-weight:bold}.action:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:10px;color:#9eb0bd;text-align:center;margin-top:12px;line-height:1.8}
+.overlay{position:fixed;inset:0;background:#06111ddd;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.overlay.show{display:flex}.modal{width:min(420px,100%);background:#17283a;border:1px solid #d5ae65;border-radius:20px;padding:22px;text-align:center;box-shadow:0 20px 60px #0009}.modal h2{margin:0 0 8px;font-size:19px}.modal p{color:#bdc9d0;font-size:12px;line-height:1.9}.suits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.suit{padding:13px 4px;border-radius:12px;background:#24394a;color:#fff;font-size:27px}.suit small{display:block;font-size:10px;margin-top:5px}.suit.red{color:#ff737b}.hidden{display:none!important}
+@media(max-width:420px){.table{height:390px;border-width:6px}.center{width:165px}.played{width:49px;height:70px}.played.w{left:12px}.played.e{right:12px}.seat{min-width:84px;padding:6px 8px}.seat strong{font-size:10px}.card{height:82px}.hand{min-height:100px}.score{padding:8px}.score span{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="mark">♠</div><div><h1>حُکم</h1><div class="sub">چهار نفر، دو تیم، یک برنده</div></div></div><div class="pill" id="roundLabel">دست ۱ · بازی دوستانه</div></header>
+<div class="scorebar"><div class="score"><span>تیم شما · شمال و جنوب</span><b id="usScore">۰</b></div><div class="score"><span>حریف · شرق و غرب</span><b id="themScore">۰</b></div></div>
+<section class="table" aria-label="میز بازی حکم">
+ <div class="seat north" id="seat0"><div class="avatar">♟</div><div><strong>یار شما</strong><small>شمال</small></div></div>
+ <div class="seat east" id="seat1"><div class="avatar">♞</div><div><strong>حریف ۱</strong><small>شرق</small></div></div>
+ <div class="seat south" id="seat2"><div class="avatar">★</div><div><strong>شما</strong><small>جنوب</small></div></div>
+ <div class="seat west" id="seat3"><div class="avatar">♜</div><div><strong>حریف ۲</strong><small>غرب</small></div></div>
+ <div class="center"><div class="trump" id="trumpLabel">حکم: هنوز انتخاب نشده</div><div class="trick" id="trick"></div><div class="status" id="status">برای شروع، دکمه را بزنید.</div></div>
+</section>
+<section class="handwrap"><div class="handhead"><b>دست شما</b><span id="cardCount">۱۳ کارت</span></div><div class="hand" id="hand"></div>
+<div class="controls"><button class="action primary" id="startBtn">شروع دست جدید</button><button class="action" id="newGameBtn">شروع دوباره</button></div></section>
+<div class="note">نسخه آزمایشی تک‌نفره · بدون شرط‌بندی و پرداخت پول<br>برای بازی، کارت مجاز را از دست خود انتخاب کنید.</div>
+</div>
+<div class="overlay" id="trumpModal"><div class="modal"><h2>حکم را انتخاب کن</h2><p>تو حاکم این دست هستی. یکی از خال‌ها را به‌عنوان حکم انتخاب کن.</p><div class="suits">
+<button class="suit red" data-suit="♥">♥<small>دل</small></button><button class="suit" data-suit="♠">♠<small>پیک</small></button><button class="suit red" data-suit="♦">♦<small>خشت</small></button><button class="suit" data-suit="♣">♣<small>گشنیز</small></button>
+</div></div></div>
+<div class="overlay" id="messageModal"><div class="modal"><h2 id="modalTitle">پایان دست</h2><p id="modalText"></p><button class="action primary" id="nextBtn">دست بعدی</button></div></div>
+<script>
+const suits=['♠','♥','♦','♣'], names={'♠':'پیک','♥':'دل','♦':'خشت','♣':'گشنیز'}, ranks=['۲','۳','۴','۵','۶','۷','۸','۹','۱۰','سرباز','بی‌بی','شاه','آس'];
+const value={'۲':2,'۳':3,'۴':4,'۵':5,'۶':6,'۷':7,'۸':8,'۹':9,'۱۰':10,'سرباز':11,'بی‌بی':12,'شاه':13,'آس':14};
+let hands=[],trump=null,turn=2,leadSuit=null,trickCards=[],trickNo=0,teamTricks=[0,0],scores=[0,0],handNo=1,started=false,waiting=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function cardText(c){return c.rank+c.suit}
+function isRed(s){return s==='♥'||s==='♦'}
+function deal(){let deck=shuffle(suits.flatMap(s=>ranks.map(rank=>({suit:s,rank}))));hands=[deck.slice(0,13),deck.slice(13,26),deck.slice(26,39),deck.slice(39,52)];hands.forEach(h=>h.sort((a,b)=>suits.indexOf(a.suit)-suits.indexOf(b.suit)||value[a.rank]-value[b.rank]));}
+function startHand(){deal();trump=null;turn=2;leadSuit=null;trickCards=[];trickNo=0;teamTricks=[0,0];started=true;waiting=false;$('trumpModal').classList.add('show');$('status').textContent='در حال آماده‌سازی بازی…';render();}
+function render(){ $('usScore').textContent=fa(scores[0]);$('themScore').textContent=fa(scores[1]);$('roundLabel').textContent='دست '+fa(handNo)+' · بازی دوستانه';$('trumpLabel').textContent=trump?'حکم: '+names[trump]+' '+trump:'حکم: هنوز انتخاب نشده';$('cardCount').textContent=fa(hands[2]?.length||0)+' کارت';$('hand').innerHTML='';
+ let legal=started&&trump&&!waiting&&turn===2?legalCards(2):[];
+ (hands[2]||[]).forEach(c=>{let b=document.createElement('button');b.className='card';b.disabled=!legal.some(x=>same(x,c));b.innerHTML=`<span class="corner ${isRed(c.suit)?'red':'black'}">${c.rank}<br>${c.suit}</span><span class="big ${isRed(c.suit)?'red':'black'}">${c.suit}</span>`;b.onclick=()=>play(2,c);$('hand').appendChild(b)});
+ $('trick').innerHTML='';trickCards.forEach(x=>{let el=document.createElement('div');el.className='played '+['n','e','s','w'][x.player]+' '+(isRed(x.card.suit)?'red':'black');el.innerHTML=`${x.card.rank}<small>${x.card.suit}</small>`;$('trick').appendChild(el)});
+ for(let i=0;i<4;i++)$('seat'+i).classList.toggle('active',started&&turn===i&&!waiting);
+}
+function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d])}
+function same(a,b){return a.suit===b.suit&&a.rank===b.rank}
+function legalCards(p){let h=hands[p];if(!leadSuit)return h.slice();let follow=h.filter(c=>c.suit===leadSuit);return follow.length?follow:h.slice()}
+function winner(cards){let best=cards[0];for(let x of cards.slice(1)){let a=x.card,b=best.card;let beats=(a.suit===trump&&b.suit!==trump)||(a.suit===b.suit&&value[a.rank]>value[b.rank]);if(beats)best=x;}return best.player}
+function aiChoice(p){let opts=legalCards(p);if(opts.length===1)return opts[0];let sorted=opts.slice().sort((a,b)=>value[a.rank]-value[b.rank]);if(p===0||p===1||p===3){let current=trickCards.length?winner(trickCards):null;let partnerWinning=current!==null&&current%2===0; if(partnerWinning)return sorted[0];}
+ return sorted[Math.floor(Math.random()*Math.min(3,sorted.length))];}
+function play(p,c){if(!started||waiting||p!==turn||!legalCards(p).some(x=>same(x,c)))return;let idx=hands[p].findIndex(x=>same(x,c));hands[p].splice(idx,1);if(!leadSuit)leadSuit=c.suit;trickCards.push({player:p,card:c});turn=(turn+1)%4;render();if(trickCards.length===4){waiting=true;setTimeout(resolveTrick,650);return;}if(turn!==2){waiting=true;setTimeout(()=>{waiting=false;play(turn,aiChoice(turn));},500+Math.random()*350);}else{$('status').textContent='نوبت شماست؛ یک کارت انتخاب کن.';}}
+function resolveTrick(){let w=winner(trickCards);teamTricks[w%2===0?0:1]++;$('status').textContent=(w===2?'شما':'بازیکن '+['شمال','شرق','جنوب','غرب'][w])+' این دور را برد.';trickNo++;turn=w;trickCards=[];leadSuit=null;waiting=false;render();if(trickNo===13){setTimeout(endHand,600);return;}if(turn!==2){waiting=true;setTimeout(()=>{waiting=false;play(turn,aiChoice(turn));},550);}else{$('status').textContent='نوبت شماست؛ کارت بعدی را انتخاب کن.';}}
+function endHand(){let win=teamTricks[0]>teamTricks[1]?0:1;let pts=teamTricks[win]===13?2:1;scores[win]+=pts;render();$('modalTitle').textContent=win===0?'این دست را بردید!':'این دست را حریف برد!';$('modalText').textContent=`نتیجه دست: تیم شما ${fa(teamTricks[0])} دور و حریف ${fa(teamTricks[1])} دور برد. امتیاز این دست: ${fa(pts)}.`;$('nextBtn').textContent=scores[0]>=7||scores[1]>=7?'بازی جدید':'دست بعدی';$('messageModal').classList.add('show');}
+document.querySelectorAll('[data-suit]').forEach(b=>b.onclick=()=>{trump=b.dataset.suit;$('trumpModal').classList.remove('show');$('status').textContent='حکم '+names[trump]+' انتخاب شد. نوبت شماست.';render();});
+$('startBtn').onclick=()=>{if(!started||hands[2]?.length===0)startHand();else{$('status').textContent='این دست در جریان است.';}};
+$('newGameBtn').onclick=()=>{scores=[0,0];handNo=1;startHand();};
+$('nextBtn').onclick=()=>{ $('messageModal').classList.remove('show');if(scores[0]>=7||scores[1]>=7){scores=[0,0];handNo=1;}else handNo++;startHand();};
+$('status').textContent='برای شروع، «شروع دست جدید» را بزنید.';
+</script>
+</body></html>
